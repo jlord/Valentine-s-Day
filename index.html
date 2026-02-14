@@ -1,4 +1,130 @@
-<!doctype html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Sarfaraz ❤️</title>
+<style>
+body{
+margin:0;
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4b7d;
+font-weight:bold;
+cursor:pointer;
+margin-top:20px;
+}
+
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+text-align:center;
+}
+
+.hearts{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.heart{
+position:absolute;
+color:white;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0);}
+100%{transform:translateY(-10vh) scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page active" id="page1">
+<h1>Enter Password 💌</h1>
+<input type="password" id="pw" placeholder="Enter password">
+<button onclick="check()">Unlock</button>
+</div>
+
+<div class="page" id="page2">
+<h1>Hi Sarfaraz ❤️</h1>
+<p>You are the best thing in my life 💕</p>
+<button onclick="next(3)">Next</button>
+</div>
+
+<div class="page" id="page3">
+<h1>I Love You 💖</h1>
+<p>Forever & Always</p>
+<button onclick="next(4)">Next</button>
+</div>
+
+<div class="page" id="page4">
+<h1>Will You Be Mine Forever? 💍</h1>
+<button onclick="next(5)">Yes ❤️</button>
+</div>
+
+<div class="page" id="page5">
+<h1>Made With Love By Insha 💕</h1>
+</div>
+
+<script>
+function check(){
+if(document.getElementById("pw").value=="sarfaraz"){
+next(2);
+}else{
+alert("Wrong password 😜");
+}
+}
+
+function next(num){
+document.querySelector(".active").classList.remove("active");
+document.getElementById("page"+num).classList.add("active");
+}
+
+for(let i=0;i<30;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+document.getElementById("hearts").appendChild(heart);
+}
+</script>
+
+</body>
+</html><!doctype html>
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
